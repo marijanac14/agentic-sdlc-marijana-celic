@@ -1,0 +1,12 @@
+@startuml c4-context
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title System Context diagram - Mars Rover
+
+Person(operator, "Mission Operator", "Issues movement commands and reads the rover's final position and heading")
+
+System(marsRover, "Mars Rover Control System", "Parses the command sequence, moves the rover across the plateau grid while respecting its boundaries, and reports the final position and heading")
+
+Rel(operator, marsRover, "Sends grid size, start position/heading and commands (L, R, M); receives final position")
+
+@enduml
