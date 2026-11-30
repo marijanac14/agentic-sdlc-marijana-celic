@@ -1,12 +1,30 @@
 @startuml c4-context
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
 
-title System Context diagram - Mars Rover
+title System Context diagram - Mars Rover Control System
 
-Person(operator, "Mission Operator", "Issues movement commands and reads the rover's final position and heading")
+Person(operator, "Mission Operator", "Controls rover movement via command sequences")
 
-System(marsRover, "Mars Rover Control System", "Parses the command sequence, moves the rover across the plateau grid while respecting its boundaries, and reports the final position and heading")
+System(mars_rover, "Mars Rover Control System", "Calculates rover movement on plateau grid with boundary enforcement")
 
-Rel(operator, marsRover, "Sends grid size, start position/heading and commands (L, R, M); receives final position")
+' Primary interaction
+Rel(operator, mars_rover, "Sends:\n- Grid size (max_x, max_y)\n- Start position (x, y, heading)\n- Command sequence (L,R,M)\n\nReceives:\n- Final position (x, y, heading)", "CLI")
+
+' Future extension note
+System_Ext(api_gateway, "API Gateway", "Future HTTP interface for Module 4")
+System_Ext(lambda, "AWS Lambda", "Future serverless deployment")
+
+Rel(operator, api_gateway, "HTTP requests", "Future")
+Rel(api_gateway, lambda, "Invokes", "Future")
+Rel(lambda, mars_rover, "Calls domain logic", "Future")
+
+note right of mars_rover
+  <b>Core Responsibilities:</b>
+  1. Parse movement commands
+  2. Execute rotations (L,R)
+  3. Move forward (M) with bounds check
+  4. Maintain rover state
+  5. Return final position
+end note
 
 @enduml

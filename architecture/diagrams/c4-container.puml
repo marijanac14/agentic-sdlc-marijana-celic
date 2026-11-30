@@ -1,0 +1,31 @@
+@startuml c4-container
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title Container diagram - Mars Rover Control System
+
+Person(operator, "Mission Operator", "Controls rover movement via command sequences")
+
+System_Boundary(mars_rover, "Mars Rover Control System") {
+    Container(cli_adapter, "CLI Adapter", "Python 3.12 + argparse", "Parse command-line arguments, validate input, format output")
+    Container(http_adapter, "HTTP Adapter", "Python 3.12 + HTTP server", "Handle HTTP requests, parse JSON, return HTTP responses")
+    Container(command_service, "Command Execution Service", "Python 3.12", "Orchestrate domain components to execute command sequences")
+    Container(domain_core, "Domain Core", "Python 3.12, pure functions", "Implement rover movement logic, grid boundaries, command parsing")
+    ContainerDb(rover_state, "Rover State", "In-memory data structures", "Maintain current position and heading during execution")
+}
+
+' Current relationships
+Rel(operator, cli_adapter, "Sends command via CLI", "CLI")
+Rel(cli_adapter, command_service, "Passes validated inputs", "Python call")
+Rel(command_service, domain_core, "Uses domain entities and services", "Python call")
+Rel(domain_core, rover_state, "Updates state based on commands", "Python call")
+
+' Future HTTP relationships
+Rel(operator, http_adapter, "Sends HTTP request", "HTTP/JSON")
+Rel(http_adapter, command_service, "Passes validated inputs", "Python call")
+
+note right of http_adapter
+  <b>Future Extension</b>
+  For Module 4 (CI/CD)
+end note
+
+@enduml

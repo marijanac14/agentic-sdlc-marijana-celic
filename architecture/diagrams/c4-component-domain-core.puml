@@ -1,0 +1,43 @@
+@startuml c4-component-domain-core
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+title Component diagram - Domain Core
+
+Container_Boundary(domain_core, "Domain Core") {
+    Component(rover_entity, "Rover Entity", "Python class", "Maintain position (x,y) and heading (N/E/S/W)")
+    Component(grid_entity, "Grid Entity", "Python class", "Define plateau boundaries and validate moves")
+
+    Component(position_vo, "Position", "Value Object (immutable)", "Coordinate pair (x, y)")
+    Component(heading_vo, "Heading", "Value Object (Enum)", "Cardinal direction: N, E, S, W")
+    Component(command_vo, "Command", "Value Object (Enum)", "Movement command: L, R, M")
+
+    Component(movement_service, "Movement Service", "Python service", "Apply rotation and movement to Rover")
+    Component(boundary_service, "Boundary Service", "Python service", "Validate moves against Grid boundaries")
+    Component(command_parser, "Command Parser", "Python service", "Convert command strings to Command sequences")
+}
+
+' Relationships between entities and value objects
+Rel(rover_entity, position_vo, "has", "composition")
+Rel(rover_entity, heading_vo, "has", "composition")
+Rel(grid_entity, position_vo, "validates", "dependency")
+
+' Service relationships
+Rel(movement_service, rover_entity, "updates", "dependency")
+Rel(movement_service, command_vo, "processes", "dependency")
+Rel(movement_service, boundary_service, "validates through", "dependency")
+Rel(boundary_service, grid_entity, "uses for validation", "dependency")
+Rel(boundary_service, position_vo, "validates positions", "dependency")
+Rel(command_parser, command_vo, "produces", "dependency")
+
+' Value object relationships (conceptual)
+Rel(position_vo, heading_vo, "orthogonal to", "association")
+Rel(heading_vo, command_vo, "affected by", "association")
+
+note right of domain_core
+  <b>Pure Business Logic</b>
+  No I/O dependencies
+  Only Python standard library
+  Deterministic functions
+end note
+
+@enduml
