@@ -1,0 +1,37 @@
+@startuml c4-component-command-execution
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+title Component diagram - Command Execution Service
+
+Container_Boundary(command_service, "Command Execution Service") {
+    Component(command_orchestrator, "Command Orchestrator", "Python service", "Coordinate execution of command sequences")
+    Component(input_validator, "Input Validator", "Python service", "Validate all input parameters before processing")
+    Component(result_formatter, "Result Formatter", "Python service", "Format final position for output")
+    Component(error_handler, "Error Handler", "Python service", "Manage errors and convert to appropriate format")
+
+    Component(domain_core, "Domain Core", "External container", "Pure business logic for rover movement")
+}
+
+' Internal relationships
+Rel(command_orchestrator, input_validator, "validates through", "dependency")
+Rel(command_orchestrator, domain_core, "executes using", "dependency")
+Rel(command_orchestrator, result_formatter, "formats through", "dependency")
+
+' Error handling relationships
+Rel(error_handler, command_orchestrator, "intercepts exceptions from", "dependency")
+Rel(error_handler, input_validator, "handles validation errors from", "dependency")
+Rel(error_handler, domain_core, "handles domain errors from", "dependency")
+
+' Data flow relationships
+Rel(input_validator, command_orchestrator, "passes validated data to", "data flow")
+Rel(domain_core, command_orchestrator, "returns results to", "data flow")
+Rel(command_orchestrator, result_formatter, "passes results to", "data flow")
+
+note right of command_service
+  <b>Orchestration Layer</b>
+  Coordinates domain components
+  Handles end-to-end execution
+  Manages errors and formatting
+end note
+
+@enduml

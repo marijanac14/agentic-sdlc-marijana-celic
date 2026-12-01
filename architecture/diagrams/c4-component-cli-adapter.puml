@@ -1,0 +1,38 @@
+@startuml c4-component-cli-adapter
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+title Component diagram - CLI Adapter
+
+Container_Boundary(cli_adapter, "CLI Adapter") {
+    Component(argument_parser, "Argument Parser", "argparse module", "Parse command-line arguments")
+    Component(input_sanitizer, "Input Sanitizer", "Python service", "Clean and normalize input strings")
+    Component(output_printer, "Output Printer", "Python service", "Format and print results to console")
+    Component(error_reporter, "Error Reporter", "Python service", "Display user-friendly error messages")
+
+    Component(command_service, "Command Execution Service", "External container", "Orchestrate command execution")
+}
+
+' Input processing flow
+Rel(argument_parser, input_sanitizer, "passes raw inputs to", "data flow")
+Rel(input_sanitizer, command_service, "sends cleaned inputs to", "data flow")
+
+' Output processing flow
+Rel(command_service, output_printer, "returns results to", "data flow")
+
+' Error handling flow
+Rel(error_reporter, argument_parser, "handles parse errors from", "dependency")
+Rel(error_reporter, input_sanitizer, "handles validation errors from", "dependency")
+Rel(error_reporter, command_service, "handles execution errors from", "dependency")
+
+' Primary execution path
+Rel(argument_parser, command_service, "[via sanitizer] executes", "process flow")
+
+note right of cli_adapter
+  <b>Command-Line Interface</b>
+  First adapter implementation
+  Uses argparse for parsing
+  Prints to console
+  Handles user errors
+end note
+
+@enduml

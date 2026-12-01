@@ -1,0 +1,121 @@
+@startuml deployment
+title Deployment Diagram - Mars Rover Control System
+
+' === Local Deployment (Current) ===
+node "Developer Machine" as dev_machine {
+  folder "Project Directory" as project {
+    folder ".venv" as venv {
+      database "Python 3.12\nRuntime" as python_runtime
+    }
+
+    file "mars_rover/\n__main__.py" as cli_entry
+
+    folder "Source Code" as source {
+      folder "domain/" as domain_folder
+      folder "application/" as app_folder
+      folder "adapters/" as adapters_folder
+      folder "tests/" as tests_folder
+    }
+  }
+
+  artifact "Terminal" as terminal
+}
+
+' Relationships for local deployment
+python_runtime -[dashed]-> cli_entry : "executes"
+terminal -[dashed]-> cli_entry : "invokes"
+cli_entry -[dashed]-> source : "imports from"
+
+' === AWS Cloud Deployment (Future) ===
+cloud "AWS Cloud" as aws_cloud {
+  node "AWS Region\n(us-east-1)" as aws_region {
+
+    rectangle "API Gateway" as api_gateway {
+      rectangle "REST API" as rest_api
+      rectangle "POST /rover/move" as endpoint
+      rectangle "Request/Response\nValidation" as validation
+    }
+
+    rectangle "Lambda Service" as lambda_service {
+      rectangle "Mars Rover\nLambda Function" as lambda_func {
+        database "Python 3.12\nRuntime" as lambda_runtime
+        file "mars_rover.adapters.http\nlambda_handler" as handler
+        rectangle "128MB Memory\n3s Timeout" as lambda_config
+      }
+
+      rectangle "Execution Role" as iam_role {
+        rectangle "IAM Policies" as iam_policies
+      }
+    }
+
+    rectangle "CloudWatch" as cloudwatch {
+      rectangle "Log Group\n/aws/lambda/mars-rover" as log_group
+      rectangle "Metrics\n& Alarms" as metrics
+    }
+
+    database "S3 Bucket\n(Deployment)" as s3_bucket
+  }
+}
+
+' Relationships for AWS deployment
+rest_api -[dashed]-> endpoint : "routes to"
+endpoint -[dashed]-> lambda_func : "triggers"
+lambda_func -[dashed]-> lambda_runtime : "runs in"
+lambda_func -[dashed]-> handler : "executes"
+lambda_func -[dashed]-> iam_role : "assumes"
+iam_role -[dashed]-> iam_policies : "has"
+
+' Monitoring relationships
+lambda_func -[dashed]-> cloudwatch : "logs to"
+lambda_func -[dashed]-> log_group : "writes logs"
+lambda_func -[dashed]-> metrics : "emits metrics"
+
+' Deployment relationship
+s3_bucket -[dashed]-> lambda_func : "deploys from"
+
+' === External Actors ===
+actor "Mission Operator\n(Local)" as local_operator
+actor "Mission Operator\n(Remote)" as remote_operator
+actor "CI/CD Pipeline" as ci_cd
+
+' External relationships
+local_operator -[dashed]-> terminal : "uses"
+remote_operator -[dashed]-> api_gateway : "calls via HTTP"
+ci_cd -[dashed]-> s3_bucket : "uploads package"
+ci_cd -[dashed]-> lambda_service : "deploys to"
+
+' === Notes and Labels ===
+note top of dev_machine
+  <b>Current Deployment</b>
+  Local development environment
+  CLI interface only
+  For Module 1-3
+end note
+
+note top of aws_cloud
+  <b>Future Deployment</b>
+  AWS serverless architecture
+  HTTP API interface
+  For Module 4 (CI/CD)
+end note
+
+note right of ci_cd
+  <b>Module 4 Integration</b>
+  Automated deployment pipeline
+  Testing and validation
+  Rollback capability
+end note
+
+' === Legend ===
+legend right
+  | Element | Meaning |
+  | --- | --- |
+  | Node | Physical/Virtual machine |
+  | Rectangle | Software component |
+  | Database | Runtime/Data store |
+  | File | Code file |
+  | Dashed arrow | Dependency/Flow |
+  | Solid arrow | Direct invocation |
+end legend
+
+@enduml

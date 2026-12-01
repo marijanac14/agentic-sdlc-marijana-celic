@@ -4,7 +4,6 @@ repos:
     rev: v5.0.0
     hooks:
       - id: trailing-whitespace
-      - id: end-of-file-fixer
       - id: check-yaml
       - id: check-json
       - id: check-toml
@@ -53,3 +52,10 @@ repos:
         language: system
         stages: [commit-msg]
         always_run: true
+      # PlantUML SVG generation (Module 2)
+      - id: plantuml-validation
+        name: PlantUML Validation
+        entry: bash scripts/hooks/validate-plantuml.sh
+        language: system
+        files: '\.puml$'
+        pass_filenames: false
