@@ -1,4 +1,4 @@
-from mars_rover.command_parser import Command, parse_commands
+from mars_rover.application.command_parser import Command, parse_commands
 
 
 def test_command_be_001_1_s1_given_lmr_when_parsed_then_left_move_right():
