@@ -83,7 +83,7 @@
 
 **AS A** developer
 **I WANT** `mars_rover.domain.entities.Grid` to be importable within the existing package structure
-**SO THAT** boundary validation is available in every execution context (CLI, future Lambda)
+**SO THAT** boundary validation is available inside the Docker container, exercised via `docker run` and tested via pytest in Docker
 
 **Architecture reference:** Ch.7 §7.4.2 Project Structure; Ch.5 Grid Entity; ADR-003 (stateless)
 
