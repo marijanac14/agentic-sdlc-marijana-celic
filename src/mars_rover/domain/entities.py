@@ -15,6 +15,13 @@ _LEFT_OF = {
     Heading.E: Heading.N,
 }
 
+_RIGHT_OF = {
+    Heading.N: Heading.E,
+    Heading.E: Heading.S,
+    Heading.S: Heading.W,
+    Heading.W: Heading.N,
+}
+
 
 class Rover:
     def __init__(self, heading: Heading) -> None:
@@ -25,3 +32,6 @@ class Rover:
 
     def rotate_left(self) -> None:
         self._heading = _LEFT_OF[self._heading]
+
+    def rotate_right(self) -> None:
+        self._heading = _RIGHT_OF[self._heading]
