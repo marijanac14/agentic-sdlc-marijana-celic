@@ -1,4 +1,11 @@
+from dataclasses import dataclass
 from enum import Enum
+
+
+@dataclass(frozen=True)
+class Position:
+    x: int
+    y: int
 
 
 class Heading(Enum):
@@ -35,3 +42,12 @@ class Rover:
 
     def rotate_right(self) -> None:
         self._heading = _RIGHT_OF[self._heading]
+
+
+class Grid:
+    def __init__(self, max_x: int, max_y: int) -> None:
+        self._max_x = max_x
+        self._max_y = max_y
+
+    def is_within_bounds(self, position: Position) -> bool:
+        return True
