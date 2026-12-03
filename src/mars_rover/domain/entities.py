@@ -50,4 +50,4 @@ class Grid:
         self._max_y = max_y
 
     def is_within_bounds(self, position: Position) -> bool:
-        return True
+        return 0 <= position.x <= self._max_x and 0 <= position.y <= self._max_y

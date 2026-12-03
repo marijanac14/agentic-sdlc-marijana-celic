@@ -21,3 +21,14 @@ def test_grid_be_001_1_s2_given_grid_5x5_when_is_within_bounds_5_5_then_returns_
 
     # THEN it returns True (boundary is inclusive)
     assert result is True
+
+
+def test_grid_be_001_1_s3_given_grid_5x5_when_is_within_bounds_6_3_then_returns_false():
+    # GIVEN a Grid with max_x=5, max_y=5
+    grid = Grid(max_x=5, max_y=5)
+
+    # WHEN is_within_bounds(Position(6, 3)) is called (x exceeds max_x)
+    result = grid.is_within_bounds(Position(6, 3))
+
+    # THEN it returns False
+    assert result is False
