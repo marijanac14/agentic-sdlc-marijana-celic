@@ -15,6 +15,12 @@ class Heading(Enum):
     W = "W"
 
 
+class Command(Enum):
+    LEFT = "L"
+    RIGHT = "R"
+    MOVE = "M"
+
+
 _LEFT_OF = {
     Heading.N: Heading.W,
     Heading.W: Heading.S,

@@ -1,10 +1,4 @@
-from enum import Enum
-
-
-class Command(Enum):
-    LEFT = "L"
-    RIGHT = "R"
-    MOVE = "M"
+from mars_rover.domain.entities import Command
 
 
 def parse_commands(command_string):
