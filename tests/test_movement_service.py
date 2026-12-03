@@ -1,0 +1,14 @@
+from mars_rover.domain.entities import Command, Grid, Heading, Position, Rover
+from mars_rover.domain.services import MovementService
+
+
+def test_movement_be_002_1_s1_given_rover_at_2_2_heading_n_when_move_then_position_is_2_3():
+    # GIVEN a Rover at Position(2, 2) with heading N
+    rover = Rover(position=Position(2, 2), heading=Heading.N)
+    grid = Grid(max_x=5, max_y=5)
+
+    # WHEN MovementService.execute_command(rover, grid, Command.MOVE) is called
+    result = MovementService.execute_command(rover, grid, Command.MOVE)
+
+    # THEN the returned rover's position is Position(2, 3)
+    assert result.get_position() == Position(2, 3)

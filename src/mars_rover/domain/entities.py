@@ -37,11 +37,15 @@ _RIGHT_OF = {
 
 
 class Rover:
-    def __init__(self, heading: Heading) -> None:
+    def __init__(self, heading: Heading, position: Position | None = None) -> None:
         self._heading = heading
+        self._position = position if position is not None else Position(0, 0)
 
     def get_heading(self) -> Heading:
         return self._heading
+
+    def get_position(self) -> Position:
+        return self._position
 
     def rotate_left(self) -> None:
         self._heading = _LEFT_OF[self._heading]
