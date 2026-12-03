@@ -52,7 +52,7 @@
 
 **AS A** developer
 **I WANT** the rover to run as a Python package entry point (`python -m mars_rover`)
-**SO THAT** it runs locally now and can be wrapped as a Lambda later
+**SO THAT** it runs inside a Docker container via `docker build` / `docker run` and the test suite runs via pytest in Docker
 **Architecture reference:** Ch.7 Deployment View; ADR-003 (stateless), ADR-004 (CLI-first)
 
 ##### SCENARIO 1: The module runs via -m

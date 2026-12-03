@@ -17,3 +17,7 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "N", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Test names are intentionally long (Story ID + Scenario ID + GIVEN-WHEN-THEN).
+"tests/**" = ["E501"]

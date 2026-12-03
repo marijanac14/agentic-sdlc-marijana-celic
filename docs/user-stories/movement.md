@@ -92,7 +92,7 @@
 
 **AS A** developer
 **I WANT** the `mars_rover.domain` package to be importable as part of the runnable module
-**SO THAT** rotation and move logic can be exercised via `python -m mars_rover` and later via a Lambda handler
+**SO THAT** rotation and move logic can be exercised via `python -m mars_rover` inside a Docker container and tested via pytest in Docker
 
 **Architecture reference:** Ch.7 §7.4.2 Project Structure; ADR-003 (stateless); ADR-004 (CLI-first)
 
