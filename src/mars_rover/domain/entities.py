@@ -47,11 +47,11 @@ class Rover:
     def get_position(self) -> Position:
         return self._position
 
-    def rotate_left(self) -> None:
-        self._heading = _LEFT_OF[self._heading]
+    def rotate_left(self) -> "Rover":
+        return Rover(heading=_LEFT_OF[self._heading], position=self._position)
 
-    def rotate_right(self) -> None:
-        self._heading = _RIGHT_OF[self._heading]
+    def rotate_right(self) -> "Rover":
+        return Rover(heading=_RIGHT_OF[self._heading], position=self._position)
 
 
 class Grid:
