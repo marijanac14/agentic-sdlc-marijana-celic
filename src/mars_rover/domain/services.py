@@ -16,5 +16,7 @@ class MovementService:
             new_position = Position(
                 rover.get_position().x + dx, rover.get_position().y + dy
             )
+            if not grid.is_within_bounds(new_position):
+                return rover
             return Rover(position=new_position, heading=rover.get_heading())
         return rover

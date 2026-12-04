@@ -1,7 +1,7 @@
 # User Story Inventory
 
 **System:** Mars Rover Control System
-**Architecture source:** arc42 documents in `architecture/`
+**Architecture source:** arc42 documents in `docs/architecture/`
 
 ---
 
